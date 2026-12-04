@@ -236,6 +236,13 @@ LAYOUT_VERIFIED = {
     "assets/minecraft/textures/gui/widgets.png",
 }
 
+# 上游这张图重排过槽位：第 4 个装备槽会被背包区边框压住，槽位与物品对不上。
+# 1.8 的背包界面宁可回退原版，也不要一张错位的面板。
+DROP_ON_LEGACY = {
+    "assets/minecraft/textures/gui/container/inventory.png",
+    "assets/minecraft/textures/gui/container/creative_inventory/tab_inventory.png",
+}
+
 
 def build_texture(path: str, pack_img: Image.Image, v_src: Image.Image | None,
                   v_tgt: Image.Image | None) -> tuple[Image.Image, dict]:
@@ -411,6 +418,19 @@ def build_target(band: dict, src_zip: zipfile.ZipFile, base_assets: set[str],
                 v_tgt = vanilla_png(ver, name)
                 img = Image.open(io.BytesIO(data)).convert("RGBA")
                 fixed, note = build_texture(name, img, v_src, v_tgt)
+                if name in DROP_ON_LEGACY and int(band["formats"][0]) <= 3:
+                    report["pruned"] += 1
+                    report["dropped_low_agreement"].append(
+                        {"path": name, "agreement_ratio": None,
+                         "pack_agreement": note.get("pack_agreement"),
+                         "pack_agreement_base": note.get("pack_agreement_base"),
+                         "bad_scale": False, "reason": "layout-shifted upstream"})
+                    continue
+                if name in LAYOUT_VERIFIED:
+                    # 修补逻辑按"逐格替换"处理，只会改写它认得的那部分区域，
+                    # 右半边往往留着原版（按钮右端的高光被原版暗边盖掉）。
+                    # 这类图尺寸与版式都对得上，直接用上游原图。
+                    fixed, note = img, dict(note, action="keep")
                 # 吻合度太低的整张丢弃：那种情况逐格修补只会得到"半原版半素材"的杂图，
                 # 不如干净地回退到原版。
                 unfixable = note.get("action") == "keep"
