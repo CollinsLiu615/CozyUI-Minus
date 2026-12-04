@@ -234,13 +234,16 @@ def column_coverage(img: Image.Image, rule: dict, scale: int) -> list[float]:
 
 LAYOUT_VERIFIED = {
     "assets/minecraft/textures/gui/widgets.png",
+    "assets/minecraft/textures/gui/container/inventory.png",
 }
 
 # 上游这张图重排过槽位：第 4 个装备槽会被背包区边框压住，槽位与物品对不上。
 # 1.8 的背包界面宁可回退原版，也不要一张错位的面板。
+# 值是最低 fmt：只有该 fmt 及更低才回退原版。
+# inventory.png 的合成结果槽在 1.8.9 是 (143,35)，1.10.2 起改成 (153,27) 并保持到 1.20.1，
+# 所以只有 fmt 1 回退；tab_inventory.png 的槽位坐标从 1.12.2 到 1.20.1 完全一致，始终保留。
 DROP_ON_LEGACY = {
-    "assets/minecraft/textures/gui/container/inventory.png",
-    "assets/minecraft/textures/gui/container/creative_inventory/tab_inventory.png",
+    "assets/minecraft/textures/gui/container/inventory.png": 1,
 }
 
 
@@ -418,7 +421,7 @@ def build_target(band: dict, src_zip: zipfile.ZipFile, base_assets: set[str],
                 v_tgt = vanilla_png(ver, name)
                 img = Image.open(io.BytesIO(data)).convert("RGBA")
                 fixed, note = build_texture(name, img, v_src, v_tgt)
-                if name in DROP_ON_LEGACY and int(band["formats"][0]) <= 3:
+                if name in DROP_ON_LEGACY and int(band["formats"][0]) <= DROP_ON_LEGACY[name]:
                     report["pruned"] += 1
                     report["dropped_low_agreement"].append(
                         {"path": name, "agreement_ratio": None,
