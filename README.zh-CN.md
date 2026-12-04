@@ -17,6 +17,8 @@
 
 ---
 
+版本变更见 [CHANGELOG.md](CHANGELOG.md)。
+
 ## 下载与安装
 
 | 平台 | 地址 |
@@ -145,6 +147,7 @@ tools/fetch_inputs.py     拉构建输入（上游原包 + 原版 jar，不进�
 tools/packformats.json    资源包格式号表（含每带的策略）
 docs/适配方案.md           完整技术方案与实测证据
 docs/description-en.md    商店描述（英文，Modrinth / CurseForge）
+CHANGELOG.md              版本变更记录
 docs/img/                 对照图
 assets/pack.png           全产物统一图标
 dist/                     构建产物

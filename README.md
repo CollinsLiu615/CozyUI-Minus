@@ -16,6 +16,8 @@ An unofficial backport of [CozyUI+](https://modrinth.com/resourcepack/cozyui-plu
 
 ---
 
+Release notes live in [CHANGELOG.md](CHANGELOG.md).
+
 ## Download and install
 
 | Platform | Link |
@@ -113,6 +115,7 @@ tools/make_proof.py          three-column comparison images (upstream / backport
 tools/fetch_inputs.py        fetch build inputs (not tracked)
 tools/packformats.json       pack format table with the per-band policy
 docs/description-en.md       store copy for Modrinth / CurseForge
+CHANGELOG.md                 version history
 docs/img/                    comparison images
 assets/pack.png              project icon, copied into every artifact (build input; not upstream's)
 work/build-report.json       build report: per-texture agreement ratios and drop reasons
