@@ -145,7 +145,6 @@ tools/coverage_matrix.py  版式吻合度矩阵（产物 × 版本）
 tools/make_proof.py       生成「上游 / 降级 / 原版」三栏对照图
 tools/fetch_inputs.py     拉构建输入（上游原包 + 原版 jar，不进仓库）
 tools/packformats.json    资源包格式号表（含每带的策略）
-docs/适配方案.md           完整技术方案与实测证据
 docs/description-en.md    商店描述（英文，Modrinth / CurseForge）
 CHANGELOG.md              版本变更记录
 docs/img/                 对照图
