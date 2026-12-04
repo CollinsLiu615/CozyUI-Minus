@@ -8,7 +8,7 @@
 > **先说最关键的一件事**：CozyUI+ **不是 mod，是资源包**（Modrinth 项目类型 `resourcepack`）。
 > 官方仓库里只有 README、宣传素材和 `.psd` 源文件，没有一行 Java、没有 `build.gradle`。
 > 所以「适配低版本」不涉及 Gradle / Loom / Yarn 映射 / mixin，**不需要 JDK**——
-> 它是个纯粹的**资源路径 + 版式几何**问题。推导与实测见 [docs/适配方案.md](docs/适配方案.md)。
+> 它是个纯粹的**资源路径 + 版式几何**问题。
 >
 > 商店文案（英文，Modrinth / CurseForge 通用）见 [docs/description-en.md](docs/description-en.md)。
 >
