@@ -40,14 +40,11 @@ If you enjoy it, the credit belongs to them. Please keep that in mind when you s
   enchantments with a little icon in front of each name.
 * **OptiGUI support** *(1.19 and newer, with the mod installed)* — colored shulker boxes, droppers,
   dispensers and ender chests become distinguishable by their background colour.
-* **RGB-cycling experience bar and item highlight** — a very slow, deliberately soothing
-  **40-second** hue cycle, reimplemented as an 8-frame sheet animation (the original uses the
-  native sprite format that only exists on 1.20.2+). *(Both the bar and the hotbar highlight on
-  1.13 and newer; on 1.6.1 – 1.12.2 the experience bar cycles but the highlight stays vanilla,
-  because those versions keep the vanilla `widgets.png`.)*
-* **Animated UI buttons** — **not included in this port.** The original draws it as a 16-frame
-  pulse on `widgets.png`, the same sheet that carries the item highlight, and one sheet cannot hold
-  two animation definitions. (The original only supports it on 1.21+ anyway.)
+* **RGB-cycling experience bar and item highlight** — **not included.** The original gets its
+  40-second hue cycle from the sprite-animation format added in **1.20.2**. Below that, GUI sheets
+  are loaded through `SimpleTexture`, which only reads `blur` and `clamp`; the `animation` block is
+  ignored and the whole sheet is treated as one frame. No resource pack can cycle GUI colours on
+  1.6.1 – 1.19.4.
 
 ## Mods covered
 
@@ -103,7 +100,7 @@ old texture-pack format, which cannot carry this pack at all.
 
 Measured on 1.6.1 and 1.6.4 against 1.8.9: exactly **one**
 of the 26 shipped GUI sheets (the enchanting table, 1.5 % of its pixels); `widgets.png` and
-`icons.png` are pixel-identical, and the gradient regions sit at the same coordinates.
+`icons.png` are pixel-identical.
 
 ## What works on which version
 
@@ -113,20 +110,19 @@ something misaligned:
 
 | | 1.13+ | 1.6.1 – 1.12.2 |
 |---|:--:|:--:|
-| Container panels (inventory, chest, furnace, crafting, brewing, beacon, hopper, anvil, enchanting, villager…) | ✅ | ✅ |
+| Container panels (inventory, chest, furnace, crafting, brewing, beacon, hopper, anvil, enchanting, villager…) | ✅ | ✅ except the 1.6.1 – 1.8.9 inventory |
 | Title-screen panorama | ✅ | ✅ |
-| Buttons, sliders, text fields, hotbar (`widgets.png`) | ✅ | ❌ vanilla |
+| Buttons, sliders, text fields, hotbar (`widgets.png`) | ✅ | ✅ |
 | HUD hearts / food / armour (`icons.png`) | ✅ | ✅ |
 | Creative tab plates | ✅ | ✅ |
 | Bundled font (Emoji+ / MCsans+) | ✅ | ❌ not applicable |
 | Brewing recipes & enchantment icons | ✅ | ❌ they ride on the bundled font |
 | Mod skins | ✅ | ❌ |
 | Colored containers via OptiGUI | ✅ with the mod | ❌ not applicable |
-| RGB-cycling XP bar | ✅ 40-second loop | ✅ 40-second loop |
-| RGB-cycling hotbar highlight | ✅ 40-second loop | ❌ `widgets.png` stays vanilla |
 
-On 1.6.1 – 1.12.2 the pack is small (about 5 MB) because it only ships the sheets that actually
-exist in those versions — no dead weight.
+On 1.6.1 – 1.12.2 the pack is small (about 1 MB) because those versions use native-size GUI
+sheets — 1.8 through 1.12 hardcode a 1/256 UV factor, so a magnified atlas would sample the wrong
+region for every control.
 
 ## Installation
 
