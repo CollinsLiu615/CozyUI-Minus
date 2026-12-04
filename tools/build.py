@@ -232,6 +232,11 @@ def column_coverage(img: Image.Image, rule: dict, scale: int) -> list[float]:
     return cov
 
 
+LAYOUT_VERIFIED = {
+    "assets/minecraft/textures/gui/widgets.png",
+}
+
+
 def build_texture(path: str, pack_img: Image.Image, v_src: Image.Image | None,
                   v_tgt: Image.Image | None) -> tuple[Image.Image, dict]:
     """返回 (处理后图像, 说明)。没变化就原样返回。"""
@@ -410,6 +415,11 @@ def build_target(band: dict, src_zip: zipfile.ZipFile, base_assets: set[str],
                 # 不如干净地回退到原版。
                 unfixable = note.get("action") == "keep"
                 gate_applies = strict or unfixable
+                # 少数图只是把直角改成了圆角：alpha 重叠率被拉低，但逐个元素实测坐标
+                # 与目标版一致（widgets.png 的快捷栏 0,0,182,22 与按钮 0,66,200,20 在三代
+                # 里位置相同），这类图放行，否则整张丢弃会让快捷栏、按钮直接退回原版。
+                if name in LAYOUT_VERIFIED:
+                    gate_applies = False
                 ratio = note.get("agreement_ratio")
                 bad_scale = note.get("scale_ok") is False
                 if min_agree is not None and gate_applies and (

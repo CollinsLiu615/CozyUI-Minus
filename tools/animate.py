@@ -175,6 +175,12 @@ def inject(zip_path: str, jar_path: str | None, hues: list[int],
             report["skipped"].append((path.rsplit("/", 1)[-1], "包内没有该图集"))
             continue
         pim = Image.open(io.BytesIO(src.read(path))).convert("RGBA")
+        # 幂等保护：已经扩成多帧的图集直接跳过。否则重跑一次会再乘 8，
+        # 得到 1024x65536 这种既离谱又不能用的纹理。
+        if pim.height != pim.width and pim.height % pim.width == 0:
+            report["skipped"].append(
+                (path.rsplit("/", 1)[-1], f"已是 {pim.height // pim.width} 帧动画，跳过"))
+            continue
         vim = None
         if van and path in van.namelist():
             vim = Image.open(io.BytesIO(van.read(path))).convert("RGBA")
