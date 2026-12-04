@@ -10,11 +10,12 @@ RGBA 渐变注入器 —— 把上游 1.20.2+ 的 sprite 动画搬回 ≤1.19.4 
 
     gui/sprites/hud/experience_bar_progress.png     728x160 = 8 帧 x 20px
     gui/sprites/hud/hotbar_selection.png            96x736  = 8 帧 x 92px
-    + .mcmeta: {"animation":{"frametime":100,"height":<frame>}}
+    + .mcmeta: {"animation":{"frametime":100,"interpolate":true}}
 
 frametime 100 = 5 秒/帧，8 帧 = 一轮 40 秒。
-注意：不能写 interpolate。该字段 1.20.2 才引入，更早版本的解析器遇到未知字段会整份丢弃，
-结果是纹理被当成单帧、整个 UI 错位。
+注意：不能写 width / height。1.8 的 AnimationMetadataSection 只有 frametime / frames /
+interpolate 三个字段，写成非正方形帧的 height 是未知字段，1.8 会整份丢弃 mcmeta，纹理退化成
+单帧，整个 UI 错位。帧必须正方形，帧高自动按图片宽度推断（1024x8192 -> 8 帧）。
 
 ≤1.20.1 没有 sprite 系统，经验条画在 `bars.png`（1.13+）或 `icons.png`
 （1.8~1.12）里的固定矩形，选中框画在 `widgets.png` 的 (0,0,24,24)。
@@ -144,8 +145,9 @@ def animate(img: Image.Image, specs: list[tuple[tuple[int, int, int, int], str]]
 
 
 def mcmeta_for(frame_h: int) -> bytes:
-    doc = {"animation": {"frametime": FRAMETIME, "height": frame_h}}
-    return json.dumps(doc, separators=(",", ":")).encode("utf-8")
+    # 正方形帧：不写 width/height，客户端按图片宽度推断帧高。
+    doc = {"animation": {"frametime": FRAMETIME, "interpolate": True}}
+    return json.dumps(doc, separators=(",", ":")).encode()
 
 
 def scale_of(pack_img: Image.Image, van_img: Image.Image) -> int:
